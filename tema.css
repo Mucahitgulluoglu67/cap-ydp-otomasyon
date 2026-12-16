@@ -1,0 +1,118 @@
+
+:root {
+    --su-lacivert: #0b2545;
+    --su-lacivert-acik: #133c6e;
+    --su-sari: #f2b705;
+    --su-sari-hover: #d9a304;
+    --su-zemin: #f4f6fa;
+}
+
+body {
+    background-color: var(--su-zemin) !important;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Üst Navbar */
+.navbar.bg-primary,
+.navbar.bg-dark,
+.navbar.bg-secondary {
+    background-color: var(--su-lacivert) !important;
+    border-bottom: 3px solid var(--su-sari);
+}
+
+.navbar-brand {
+    letter-spacing: 0.3px;
+}
+
+/* Koordinatör Sol Menü (Sidebar) */
+.dashboard-sidebar {
+    background-color: var(--su-lacivert) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-sidebar .nav-link {
+    color: #d9e2ec !important;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+.dashboard-sidebar .nav-link:hover {
+    color: #fff !important;
+    background-color: rgba(242, 183, 5, 0.16) !important;
+}
+
+.dashboard-sidebar .nav-link.active {
+    background-color: var(--su-sari) !important;
+    color: var(--su-lacivert) !important;
+    font-weight: 700;
+}
+
+/* Ana Butonlar */
+.btn-primary {
+    background-color: var(--su-lacivert) !important;
+    border-color: var(--su-lacivert) !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--su-lacivert-acik) !important;
+    border-color: var(--su-lacivert-acik) !important;
+}
+
+.btn-outline-primary {
+    color: var(--su-lacivert) !important;
+    border-color: var(--su-lacivert) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--su-lacivert) !important;
+    color: #fff !important;
+}
+
+/* Kartlar ve Kart Başlıkları */
+.card {
+    border-radius: 0.6rem;
+    overflow: hidden;
+}
+
+.card-header.bg-dark,
+.card-header.bg-primary,
+.card-header.bg-secondary {
+    background-color: var(--su-lacivert) !important;
+    color: #fff !important;
+    border-bottom: 2px solid var(--su-sari);
+}
+
+.card-header.bg-warning {
+    background-color: var(--su-sari) !important;
+    color: var(--su-lacivert) !important;
+}
+
+.text-primary {
+    color: var(--su-lacivert) !important;
+}
+
+/* İlerleme Çubuğu ve Odak Çizgisi */
+.progress-bar.bg-primary {
+    background-color: var(--su-lacivert) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--su-sari);
+    box-shadow: 0 0 0 0.2rem rgba(242, 183, 5, 0.28);
+}
+
+/* Tablo Başlıkları */
+.table thead.table-light th {
+    background-color: #eef2f7;
+    color: var(--su-lacivert);
+    font-weight: 600;
+}
+
+/* Sohbet Balonu */
+.sohbet-koordinator,
+.sohbet-ogrenci {
+    border-radius: 0.75rem;
+}

@@ -1,0 +1,40 @@
+services:
+  web:
+    build: .
+    container_name: cap_yandal_web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: cap_yandal_otomasyon
+      DB_USER: cap_user
+      DB_PASS: cap_sifre_2026
+    volumes:
+      - uploads_data:/var/www/html/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10.11
+    container_name: cap_yandal_db
+    environment:
+      MARIADB_ROOT_PASSWORD: root_sifre_2026
+      MARIADB_DATABASE: cap_yandal_otomasyon
+      MARIADB_USER: cap_user
+      MARIADB_PASSWORD: cap_sifre_2026
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_turkish_ci
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./cap_yandal_otomasyon.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-uroot", "-proot_sifre_2026"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
+  uploads_data:

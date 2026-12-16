@@ -1,0 +1,11 @@
+# Test belgelerini GitHub'a yukleme, ancak .htaccess guvenlik kilidini koru
+uploads/*
+!uploads/.htaccess
+
+# Editor ve sistem dosyalari
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+# Eski guncelleme betikleri
+sql/

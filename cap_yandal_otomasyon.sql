@@ -422,3 +422,22 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2026-12-16 11:31:43
+INSERT INTO `kullanicilar` (`id`, `kullanici_adi`, `sifre`, `ad_soyad`, `eposta`, `rol`, `program_turu`, `kabul_donemi`, `aktif_mi`) VALUES
+(5, '222201002', '$2y$10$/XfMhJE8utQCfxrE3D3UdeaqxNFraHWP1vUm0BPzAsiuQiDv6d6/S', 'Zeynep Kaya', '222201002@ogrenci.uni.edu.tr', 'ogrenci', 'yandal', '2025-2026 Güz', 1),
+(6, '222201003', '$2y$10$/XfMhJE8utQCfxrE3D3UdeaqxNFraHWP1vUm0BPzAsiuQiDv6d6/S', 'Ahmet Demir', '222201003@ogrenci.uni.edu.tr', 'ogrenci', 'cap', '2024-2025 Güz', 1);
+
+INSERT INTO `ogrenci_dersleri` (`ogrenci_id`, `ders_kodu`, `ders_adi`, `kredi`, `akts`, `akademik_yil_donem`, `harf_notu`, `durum`, `onay_durumu`, `iptal_mi`, `deneme_sayisi`, `ret_gerekcesi`) VALUES
+(5, 'BIL101', 'Programlamaya Giriş', 3, 5, '2025-2026 Güz', NULL, 'planlandi', 'bekliyor', 0, 1, NULL),
+(5, 'MAT101', 'Matematik I', 4, 6, '2025-2026 Güz', 'BA', 'gecti', 'onaylandi', 0, 1, NULL),
+(6, 'MAT101', 'Matematik I', 4, 6, '2024-2025 Güz', 'FF', 'kaldi', 'onaylandi', 0, 2, NULL),
+(6, 'END201', 'Yöneylem Araştırması', 3, 5, '2025-2026 Güz', NULL, 'planlandi', 'reddedildi', 0, 1, 'Ön koşul dersi tamamlanmamış');
+
+INSERT INTO `belgeler` (`ogrenci_id`, `yukleyen_id`, `belge_turu`, `dosya_yolu`, `onay_durumu`, `iptal_mi`, `ret_gerekcesi`) VALUES
+(5, 5, 'Yandal Transkripti', 'uploads/belge_5ae840f338cf6b9d996b4ebc.pdf', 'bekliyor', 0, NULL),
+(6, 6, 'ÇAP Transkripti', 'uploads/belge_ee111967ebdae8896d343feb.pdf', 'onaylandi', 0, NULL);
+
+INSERT INTO `ogrenci_kararlari` (`ogrenci_id`, `karar_turu`, `sistem_uyarisi`, `gerekce`, `yonerge_versiyon`, `karar_veren_id`) VALUES
+(6, 'uyari', 'GANO yönerge alt sınırının altında (Başarısız ders mevcut)', 'İlk dönem akademik uyarı verildi', 'v1.1', 1);
+
+INSERT INTO `mesajlar` (`gonderen_id`, `alici_id`, `mesaj`, `okundu_mu`) VALUES
+(5, 1, 'Hocam Yandal ders seçimimi ve transkriptimi yükledim, onayınızı bekliyorum.', 0);
